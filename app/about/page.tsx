@@ -82,7 +82,7 @@ export default function AboutPage() {
                 </p>
                 <p>
                   The numbers are open for anyone to use in their own projects, AI agents included, free and without a key.{" "}
-                  <a className={link} href="/api/occupancy">/api/occupancy</a> has the live headcounts and <a className={link} href="/api/history">/api/history</a>{" "}
+                  <code className="font-mono text-[0.92em] text-ink">/api/occupancy</code> has the live headcounts and <code className="font-mono text-[0.92em] text-ink">/api/history</code>{" "}
                   has a day of saved readings. <a className={link} href="/llms.txt">/llms.txt</a> describes both. Each IP can make 60 requests a minute. Please credit PackLib and NC
                   State Libraries.
                 </p>
