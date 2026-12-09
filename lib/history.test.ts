@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { instant, lineUp, observations, slot, summary, typical } from "./history.ts";
+import { forDay, instant, lineUp, observations, slot, summary, typical } from "./history.ts";
 import { HILL_SENSORS, HUNT_SENSORS } from "./occupancy.ts";
 
 const at = "2026-11-17T19:45:10Z"; // 2:45 pm in Raleigh
@@ -129,4 +129,11 @@ test("typical lines up the same clock time across a DST change", () => {
   const after = Date.parse("2026-11-21T20:00:00Z"); // Saturday 3 pm EST, three weeks later and an hour further in UTC
   const past = { t: [t0, t0 + week + 3600_000, t0 + 2 * week + 3600_000, after], total: [100, 200, 300, 999] };
   assert.deepEqual(typical({ t: [after], total: [999] }, past), [200], "3 pm on the three Saturdays before, even though one was EDT");
+});
+
+test("forDay keeps one New York day, with levels and typical alongside each reading", () => {
+  const h = { t: [Date.parse("2026-11-18T04:55:00Z"), Date.parse("2026-11-18T05:05:00Z")], total: [10, 20], share: [0.1, 0.2], levels: { 2: [1, 2] }, since: null, readAt: 0, usual: [8, null] };
+  assert.deepEqual(forDay(h, "2026-11-17"), [{ time: "2026-11-18T04:55:00.000Z", people: 10, share: 0.1, typical: 8, levels: { 2: 1 } }]);
+  assert.deepEqual(forDay(h, "2026-11-18"), [{ time: "2026-11-18T05:05:00.000Z", people: 20, share: 0.2, typical: null, levels: { 2: 2 } }]);
+  assert.deepEqual(forDay(h, "2026-11-19"), []);
 });
