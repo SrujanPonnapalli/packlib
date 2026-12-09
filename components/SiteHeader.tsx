@@ -15,7 +15,7 @@ type Page = (typeof PAGES)[number]["id"];
 export default function SiteHeader({ library, current }: { library?: LibrarySlug; current?: Page }) {
   const path = PAGES.find((p) => p.id === current)?.path ?? "";
   return (
-    <header className="flex h-14 shrink-0 items-center gap-3 border-b border-rule px-5 sm:gap-4 sm:px-10">
+    <header className="flex h-14 shrink-0 items-center gap-1 border-b border-rule px-5 sm:gap-4 sm:px-10">
       <Link href={library ? `/${library}` : "/"} aria-label="PackLib home" className="flex items-center gap-2 text-[17px] font-bold tracking-[-0.02em]">
         <Logo />
         {/* on phones the switch and page links need the space, the logo stays */}
@@ -56,7 +56,19 @@ export default function SiteHeader({ library, current }: { library?: LibrarySlug
         </>
       )}
       <p className="ml-auto hidden text-[12px] text-pencil lg:block">An independent NC State study-space explorer</p>
-      <ThemeToggle className="-mr-1.5 ml-auto lg:ml-0" />
+      <Link
+        href="/about"
+        aria-label="About PackLib"
+        title="About PackLib"
+        className="ml-auto grid size-8 shrink-0 place-items-center rounded-full text-graphite transition-[background-color,color,scale] duration-150 ease-out-quint hover:bg-vellum hover:text-ink active:scale-90 lg:ml-0"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5.25" />
+          <circle cx="12" cy="7.75" r="0.5" fill="currentColor" />
+        </svg>
+      </Link>
+      <ThemeToggle className="-mr-1.5" />
     </header>
   );
 }
