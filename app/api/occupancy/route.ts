@@ -17,7 +17,7 @@ export async function GET(req: Request) {
   const library = new URL(req.url).searchParams.get("library") ?? "hunt";
   if (!Object.hasOwn(SENSORS, library)) return Response.json({ error: "unknown library" }, { status: 404 });
   try {
-    return Response.json(await occupancy(library as keyof typeof SENSORS));
+    return Response.json(await occupancy(library as keyof typeof SENSORS), { headers: { "cache-control": "public, s-maxage=300, stale-while-revalidate=600" } });
   } catch (err) {
     console.error(err);
     return Response.json({ error: "unavailable" }, { status: 503 });

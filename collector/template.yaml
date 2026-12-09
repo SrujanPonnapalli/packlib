@@ -155,6 +155,7 @@ Resources:
       Role: !GetAtt HistoryRole.Arn
       MemorySize: 256
       Timeout: 10
+      ReservedConcurrentExecutions: 5 # the URL is public, so this caps how hard anyone can hit DynamoDB
       Environment:
         Variables: { TABLE: !Ref Table }
       Code:

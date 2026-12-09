@@ -129,6 +129,17 @@ export function typical(h: Headcounts, past: Headcounts = h, within = 15 * 60_00
   });
 }
 
+/** One New York day of readings as one object each, for the public API. `typical` is null until there's enough history to work it out. */
+export function forDay(h: History, day: string) {
+  const out: { time: string; people: number | null; share: number | null; typical: number | null; levels: Record<number, number | null> }[] = [];
+  h.t.forEach((t, i) => {
+    const time = new Date(t).toISOString();
+    if (slot(time).day !== day) return;
+    out.push({ time, people: h.total[i], share: h.share[i], typical: h.usual?.[i] ?? null, levels: Object.fromEntries(Object.entries(h.levels).map(([n, v]) => [n, v[i]])) });
+  });
+  return out;
+}
+
 /** The numbers above the chart: now, same time yesterday, and the busiest point shown. */
 export function summary(h: History, now: number) {
   const last = h.t.length - 1;
