@@ -80,6 +80,12 @@ export default function AboutPage() {
                   Saturday afternoon looks nothing like a Tuesday one. Until three of those weeks have a reading, it uses the same time of day over the
                   last seven days instead. PackLib doesn&apos;t forecast future busyness yet.
                 </p>
+                <p>
+                  The numbers are open for anyone to use in their own projects, AI agents included, free and without a key.{" "}
+                  <a className={link} href="/api/occupancy">/api/occupancy</a> has the live headcounts and <a className={link} href="/api/history">/api/history</a>{" "}
+                  has a day of saved readings. <a className={link} href="/llms.txt">/llms.txt</a> describes both. Each IP can make 60 requests a minute. Please credit PackLib and NC
+                  State Libraries.
+                </p>
               </Section>
 
               <Section id="models">
